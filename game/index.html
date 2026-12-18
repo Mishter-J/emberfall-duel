@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Duel — a three-lane elemental card game</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90' fill='%23ff7a2f'%3E%E2%96%B2%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="embers" aria-hidden="true"></canvas>
+
+<section id="title-screen" class="screen">
+  <div class="title-kicker">▲ ● ◆ ✦ &nbsp;FOUR ELEMENTS · THREE LANES · ONE WARDEN&nbsp; ✦ ◆ ● ▲</div>
+  <h1 class="game-title">EMBERFALL<br><span>DUEL</span></h1>
+  <p class="title-sub">Outplay the Ash Warden. Chain one element, block the telegraphed lane, burn 30 life to zero.</p>
+  <div id="title-fan" class="title-fan" aria-hidden="true"></div>
+  <div class="title-actions">
+    <button id="btn-play" class="big-btn">▶ &nbsp;PLAY THE DUEL</button>
+    <button id="btn-how" class="ghost-btn">How to play</button>
+  </div>
+  <div class="title-rules">
+    <div><b>1 · PLAY</b><span>Click a card, then a lane. Ember refills and grows each round.</span></div>
+    <div><b>2 · CHAIN</b><span>Second card of one element in a turn lands +1/+1 hotter.</span></div>
+    <div><b>3 · READ</b><span>The Warden telegraphs its +2 lane. Block it or burn it first.</span></div>
+    <div><b>4 · CLASH</b><span>End turn: lanes strike. Empty lane? The face behind it bleeds.</span></div>
+  </div>
+  <p class="title-keys">Keyboard: 1–7 pick a card · ← → choose lane · Enter play · Space end turn · H help · M mute</p>
+</section>
+
+<section id="table-screen" class="screen hidden">
+  <header id="warden-bar" class="hero-bar warden"></header>
+  <div id="intent-banner" class="intent-banner"></div>
+  <div id="board">
+    <div id="warden-lanes" class="lane-row"></div>
+    <div id="lane-labels" class="lane-labels"></div>
+    <div id="your-lanes" class="lane-row"></div>
+  </div>
+  <div id="mid-bar">
+    <div id="log-line" class="log-line"></div>
+    <button id="btn-end" class="big-btn end-btn">END TURN ⚔</button>
+  </div>
+  <footer id="your-bar" class="hero-bar you"></footer>
+  <div id="hand" class="hand"></div>
+  <div id="hint-line" class="hint-line"></div>
+</section>
+
+<section id="over-screen" class="screen hidden">
+  <div id="over-card" class="over-card"></div>
+</section>
+
+<div id="help-overlay" class="help-overlay hidden">
+  <div class="help-card">
+    <h2>How Emberfall Duel works</h2>
+    <p><b>Goal:</b> bring the Ash Warden from 30 life to 0 before it does the same to you.</p>
+    <p><b>Your turn:</b> click a card in your hand, then click a glowing lane (or the Warden's portrait for burn spells). Cards cost ember ◆; your ember refills each round and grows from 3 to 8. You draw a card each round.</p>
+    <p><b>Chain:</b> play two cards of the same element in one turn and the second lands with +1/+1 (spells hit +1 harder). Elements: <span class="el-ember">▲ Ember</span>, <span class="el-tide">● Tide</span>, <span class="el-thorn">◆ Thorn</span>, <span class="el-gale">✦ Gale</span>.</p>
+    <p><b>Clash:</b> when you end your turn, your ready creatures strike the creature opposite them, or the face behind an empty lane. Then the Warden plays and strikes back. Creatures wait a turn unless they have <b>Swift</b>.</p>
+    <p><b>Keywords:</b> <b>Shield</b> blocks the first damage. <b>Pierce</b> spills excess damage to the face. <b>Drain</b> heals its owner. <b>Swift</b> attacks the turn it lands.</p>
+    <p><b>Read the Warden:</b> the banner names the lane where its creature strikes for +2. Block that lane, burn that creature, or race it.</p>
+    <button id="btn-help-close" class="big-btn">Back to the duel</button>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
